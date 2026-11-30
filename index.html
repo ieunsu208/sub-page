@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>카테고리 | MILDO 밀도</title>
+    <link rel="icon" href="./assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    </script>
+  </head>
+  <body>
+    <!-- 서브 · Figma 2309:237 -->
+    <div class="page">
+      <!-- 탑바 · 2309:552 -->
+      <header class="topbar">
+        <a class="topbar__logo" href="../main_page/index.html" aria-label="MILDO 메인으로 이동"><img src="./assets/logo-mark.svg" width="23" height="21" alt="" /><span>MILDO</span></a>
+        <nav aria-label="주 메뉴"><a href="../main_page/index.html">MAIN</a><a href="../story_page/index.html">BRAND</a><a href="./index.html" aria-current="page">CATEGORY</a></nav>
+        <img class="topbar__account" src="./assets/account-icon.svg" width="20" height="20" alt="" />
+      </header>
+
+      <main>
+        <!-- 카테고리 · 2309:240 -->
+        <section class="filters" aria-label="카테고리">
+          <div class="filters__tabs">
+            <button class="tab tab--on" type="button" data-filter="all" aria-pressed="true">전체</button>
+            <button class="tab" type="button" data-filter="mapae-1" aria-pressed="false">1마패·일상 Base</button>
+            <button class="tab" type="button" data-filter="mapae-2" aria-pressed="false">2마패·감성 Point</button>
+            <button class="tab" type="button" data-filter="mapae-3" aria-pressed="false">3마패·시그니처 Master</button>
+            <button class="tab" type="button" data-filter="wellness" aria-pressed="false">웰니스 오브제</button>
+            <button class="tab" type="button" data-filter="gift" aria-pressed="false">스페셜 기프트</button>
+          </div>
+          <div class="filters__bar">
+            <div class="filters__left">
+              <button class="filters__button" type="button" aria-controls="filter-menu" aria-expanded="false"><img src="./assets/sort.svg" width="30" height="30" alt="" /><span>Filters</span></button>
+              <!-- 필터 초기화 · 2316:1650 (필터를 적용했을 때만 보인다) -->
+              <button class="filters__reset" type="button" hidden>필터 초기화</button>
+            </div>
+            <p class="filters__count" aria-live="polite">총 16개</p>
+          </div>
+        </section>
+
+        <!-- 디스커버리 킷 · 2309:264 -->
+        <section class="kit" data-category="gift" data-product="밀도 3종 디스커버리 킷">
+          <div class="kit__copy">
+            <img class="paper paper--kit" src="./assets/paper-texture.jpg" alt="" />
+            <img class="kit__product" src="./서브 이미지/62808319-0e1c-4de7-a4f6-281588a86724 1.png" alt="밀도 디스커버리 킷 앰플 3종" />
+            <h2 class="kit__title">밀도 3종 디스커버리 킷</h2>
+            <p class="kit__desc">1마패 · 유자청송 | 2마패 · 적송홍화 | 3마패 · 백단묵향</p>
+            <button class="kit__coupon" type="button">쿠폰 받기</button>
+            <a class="more kit__more" href="#">상세 보기</a>
+          </div>
+          <!-- "3종 앰플", "19,000원 크레딧" 배지는 이미지에 포함 -->
+          <img class="kit__photo" src="./서브 이미지/Frame 408.png" alt="3종 앰플, 19,000원 크레딧 · 밀도 디스커버리 킷 선물 상자" />
+        </section>
+
+        <!-- 1마패 · 2309:279 -->
+        <section class="mapae mapae--1" data-category="mapae-1">
+          <div class="cards">
+            <article class="card" data-product="유자 청송"><!-- 2309:281 -->
+              <div class="card__media">
+                <img class="card__img card__img--m1" src="./서브 이미지/52eb53f8-3006-4e73-b61a-9a3fe3fc812c 1.png" alt="01. 유자 청송" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>01. 유자 청송</span><small>20ml</small></h3>
+                <p class="card__notes" data-search>top: 청유자 | mid: 푸른 솔잎 | base:  백삼</p>
+                <p class="card__price">39,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="백합 한지"><!-- 2309:296 -->
+              <div class="card__media">
+                <img class="card__img card__img--m1" src="./서브 이미지/52eb53f8-3006-4e73-b61a-9a3fe3fc812c 1.png" alt="02. 백합 한지" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>02. 백합 한지</span><small>20ml</small></h3>
+                <p class="card__notes" data-search>top: 흰 백합 | mid: 닥종이 | base:  코튼 머스크</p>
+                <p class="card__price">39,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="옥로 다원"><!-- 2309:311 -->
+              <div class="card__media">
+                <img class="card__img card__img--m1" src="./서브 이미지/52eb53f8-3006-4e73-b61a-9a3fe3fc812c 1.png" alt="03. 옥로 다원" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>03. 옥로 다원</span><small>20ml</small></h3>
+                <p class="card__notes" data-search>top: 보성 찻잎 | mid: 이슬 대나무 | base:  삼나무</p>
+                <p class="card__price">39,000원</p>
+              </div>
+            </article>
+          </div>
+          <img class="mapae__photo" src="./서브 이미지/Frame 187.png" alt="유자와 솔잎" />
+          <h2 class="mapae__title">1MAPAE</h2>
+        </section>
+
+        <!-- 2마패 · 2309:329 -->
+        <section class="mapae mapae--2" data-category="mapae-2">
+          <img class="mapae__photo" src="./서브 이미지/cc.png" alt="홍화와 적송 솔방울" />
+          <div class="cards">
+            <article class="card" data-product="적송 홍화"><!-- 2309:333 -->
+              <div class="card__media">
+                <img class="card__img card__img--m2" src="./서브 이미지/44b778e1-df06-4128-a7f7-e2be8f1a089c 1.png" alt="04. 적송 송화" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>04. 적송 송화</span><small>50ml</small></h3>
+                <p class="card__notes" data-search>top: 홍화 | mid: 적송 수지 | base:  엠버 우드</p>
+                <p class="card__price">49,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="달맞이꽃 야화"><!-- 2309:348 -->
+              <div class="card__media">
+                <img class="card__img card__img--m2" src="./서브 이미지/44b778e1-df06-4128-a7f7-e2be8f1a089c 1.png" alt="05. 달맞이꽃 야화" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>05. 달맞이꽃 야화</span><small>50ml</small></h3>
+                <p class="card__notes" data-search>top: 달맞이꽃 | mid: 재스민 | base:  베티버</p>
+                <p class="card__price">49,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="매화 설원"><!-- 2309:363 -->
+              <div class="card__media">
+                <img class="card__img card__img--m2" src="./서브 이미지/44b778e1-df06-4128-a7f7-e2be8f1a089c 1.png" alt="06. 매화 설원" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>06. 매화 설원</span><small>50ml</small></h3>
+                <p class="card__notes" data-search>top: 백매화 | mid: 냉차 | base:  백단목</p>
+                <p class="card__price">49,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="치자 노을"><!-- 2309:378 -->
+              <div class="card__media">
+                <img class="card__img card__img--m2" src="./서브 이미지/44b778e1-df06-4128-a7f7-e2be8f1a089c 1.png" alt="07. 치자 노을" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>07. 치자 노을</span><small>50ml</small></h3>
+                <p class="card__notes" data-search>top: 치자꽃 | mid: 살구 | base:  샌달 우드</p>
+                <p class="card__price">49,000원</p>
+              </div>
+            </article>
+          </div>
+          <h2 class="mapae__title">2MAPAE</h2>
+        </section>
+
+        <!-- 3마패 · 2309:393 -->
+        <section class="mapae mapae--3" data-category="mapae-3">
+          <div class="cards">
+            <article class="card" data-product="백단 묵향"><!-- 2309:395 -->
+              <div class="card__media">
+                <img class="card__img card__img--m3" src="./서브 이미지/7ae57875-efec-456d-80d7-9a12941a5a4e.png" alt="08. 백단 묵향" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>08. 백단 묵향</span><small>75ml</small></h3>
+                <p class="card__notes" data-search>top: 송연묵 | mid: 백단목 | base: 침향</p>
+                <p class="card__price">69,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="침향 흑호"><!-- 2309:410 -->
+              <div class="card__media">
+                <img class="card__img card__img--m3" src="./서브 이미지/7ae57875-efec-456d-80d7-9a12941a5a4e.png" alt="09. 침향 흑호" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>09. 침향 흑호</span><small>75ml</small></h3>
+                <p class="card__notes" data-search>top: 블랙 레더 | mid: 침향 | base:  패출리 &amp; 베티버</p>
+                <p class="card__price">69,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="자개 영롱"><!-- 2309:425 -->
+              <div class="card__media">
+                <img class="card__img card__img--m3" src="./서브 이미지/7ae57875-efec-456d-80d7-9a12941a5a4e.png" alt="10. 자개 영롱" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>10. 자개 영롱</span><small>75ml</small></h3>
+                <p class="card__notes" data-search>top: 마리 오존 | mid: 자개 앰버그리스 | base:  화이트 시더우드</p>
+                <p class="card__price">69,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="궁중 향낭"><!-- 2309:440 -->
+              <div class="card__media">
+                <img class="card__img card__img--m3" src="./서브 이미지/7ae57875-efec-456d-80d7-9a12941a5a4e.png" alt="11.  궁중 향낭" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>11.  궁중 향낭</span><small>75ml</small></h3>
+                <p class="card__notes" data-search>top: 당귀  &amp; 육계 | mid: 작약 꽃잎 | base:  사향 앰버</p>
+                <p class="card__price">69,000원</p>
+              </div>
+            </article>
+          </div>
+          <img class="mapae__photo" src="./서브 이미지/fc113cf8-4e7f-4c57-8cca-5208ff1e65cc 1.png" alt="백단 나무와 먹 연기" />
+          <h2 class="mapae__title">3MAPAE</h2>
+        </section>
+
+        <!-- 괄사 기프트 세트 · 2309:459 -->
+        <section class="gift" data-category="gift" data-product="옻칠 오동나무 3마패 세트">
+          <img class="gift__photo" src="./서브 이미지/69720c1a-69df-4651-958a-c859b8c6d7dd 1.png" alt="밀도 괄사 기프트 세트 상자" />
+          <img class="paper paper--gift" src="./assets/paper-texture.jpg" alt="" />
+          <a class="more gift__more" href="#">상세 보기</a>
+          <img class="gift__product" src="./서브 이미지/c7992cc8-3cf6-4550-bdc2-b264f168c4d0 1.png" alt="자개 괄사, 롤온 오일, 전용 파우치" />
+          <h2 class="gift__title">밀도 괄사 기프트 세트</h2>
+          <p class="gift__desc">자개 괄사 | 롤온 오일 | 전용 파우치</p>
+        </section>
+
+        <!-- 웰니스 오브제 · 2309:466 -->
+        <section class="wellness" data-category="wellness">
+          <div class="cards">
+            <article class="card" data-product="놋쇠 마패 롤온 오일"><!-- 2315:818 -->
+              <div class="card__media">
+                <img class="card__img card__img--w1a" src="./서브 이미지/964eb366-e491-4325-b833-2dce4a5a252d 1.png" alt="롤온 오일" />
+                <img class="card__img card__img--w1b" src="./서브 이미지/964eb366-e491-4325-b833-2dce4a5a252d 2.png" alt="" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>롤온 오일</span><small>10ml</small></h3>
+                <p class="card__notes" data-search>원료 및 성분: 청유자 정유, 솔잎 오일, 호호바 오일, 비타민 E</p>
+                <p class="card__price">14,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="흑도자기 룸 &amp; 패브릭 미스트"><!-- 2315:835 -->
+              <div class="card__media">
+                <img class="card__img card__img--w2" src="./서브 이미지/17d7dc24-ed37-4c9c-bb2e-609c0dae1b70 1.png" alt="패브릭 미스트" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>패브릭 미스트</span><small>200ml</small></h3>
+                <p class="card__notes" data-search>원료 및 성분: 피톤치드 오일, 피톤치드 워터, 솔잎 추출물, 화이트 시더 정유</p>
+                <p class="card__price">39,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="방짜유기 마패 인센스 스틱"><!-- 2315:850 -->
+              <div class="card__media">
+                <img class="card__img card__img--w3" src="./서브 이미지/9a88a57c-f2f6-4822-be14-656254ad9360 1.png" alt="인센스 스틱" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>인센스 스틱</span><small>30 Sticks</small></h3>
+                <p class="card__notes" data-search>원료 및 성분: 자연 건조 침향 수지, 천연 백단 분말, 느릅나무 진</p>
+                <p class="card__price">35,000원</p>
+              </div>
+            </article>
+          </div>
+          <div class="wellness__photo"><img src="./assets/wellness-photo.jpg" alt="연기가 피어오르는 나무" /></div>
+        </section>
+
+        <!-- 필터 적용 · 2315:1028 (상품 카드는 script.js가 채운다) -->
+        <section class="results" aria-label="필터 적용 상품" hidden></section>
+        <template id="filter-cards">
+            <article class="card" data-product="밀도 3종 디스커버리 킷"><!-- 2316:1138 -->
+              <div class="card__media">
+                <img class="card__img card__img--kit" src="./assets/discovery-kit.png" alt="디스커버리 킷" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>디스커버리 킷</span><small>10ml*3</small></h3>
+                <p class="card__notes" data-search>유자 청송 | 적송 홍화 | 백단 묵향</p>
+                <p class="card__price">19,000원</p>
+              </div>
+            </article>
+            <article class="card" data-product="옻칠 오동나무 3마패 세트"><!-- 2316:1155 -->
+              <div class="card__media">
+                <img class="card__img card__img--guasha" src="./서브 이미지/c7992cc8-3cf6-4550-bdc2-b264f168c4d0 1.png" alt="괄사 기프트 세트" />
+                <button class="card__bag" type="button" aria-label="장바구니 담기"><img src="./assets/mall.svg" width="20" height="20" alt="" /></button>
+                <a class="more" href="#">상세 보기</a>
+              </div>
+              <div class="card__info">
+                <h3 class="card__name"><span data-search>괄사 기프트 세트</span></h3>
+                <p class="card__notes" data-search>자개 괄사 | 롤온 오일 | 전용 파우치</p>
+                <p class="card__price">29,000원</p>
+              </div>
+            </article>
+        </template>
+      </main>
+
+      <!-- 푸터 · 2309:517 -->
+      <footer class="footer">
+        <img class="footer__photo" src="./서브 이미지/4e8dd458-93f9-4646-93dc-5abf907e4da8 1.png" alt="어둠 속에 놓인 초록색 밀도 향수" />
+        <div class="footer__brand">
+          <div class="footer__logo"><img src="./assets/footer-logo.svg" width="74" height="69" alt="" /><p>MILDO</p></div>
+          <div class="footer__tagline">
+            <p>짙은 연기 속, 나를 각인시키는 향의 밀도.</p>
+            <p>조선 암행어사 마패 헤리티지 &amp; 100% 커스텀 레이어링 하우스.</p>
+            <p>MILDO Haute Perfumery House · Seoul, Korea</p>
+          </div>
+        </div>
+        <img class="footer__line" src="./assets/footer-line.svg" width="878" height="1" alt="" />
+        <nav class="footer__links" aria-label="하단 메뉴">
+          <div class="footer__col footer__col--collection">
+            <h2>마패 컬렉션</h2>
+            <a href="#">1마패 · 일상 Base (3종)</a>
+            <a href="#">2마패 · 감성 Point (4종)</a>
+            <a href="#">3마패 · 시그니처 Master (4종)</a>
+            <a href="#">웰니스 오브제 (3종)</a>
+            <a href="#">스페셜 기프트 &amp; 킷 (2종)</a>
+          </div>
+          <div class="footer__col footer__col--brand">
+            <h2>브랜드 &amp; 조향 철학</h2>
+            <a href="#">한국 자연 원료 &amp; 조향 철학</a>
+            <a href="#">밀도 3단계 레이어링 리추얼</a>
+            <a href="#">휴대용 마패 오브제 &amp; 공예</a>
+            <a href="#">안전 조향 &amp; 원료 투명성 기준</a>
+          </div>
+          <div class="footer__col footer__col--support">
+            <h2>고객 지원 &amp; 서비스</h2>
+            <a href="#">19,000원 웰컴 크레딧 디스커버리 킷</a>
+            <a href="#">밀도 전통 선물 패키징 안내</a>
+            <a href="#">프라이빗 아틀리에 사전 신청</a>
+            <a href="#">30초 나만의 마패 향 찾기</a>
+          </div>
+        </nav>
+      </footer>
+    </div>
+    <!-- 필터 메뉴 · 2309:129 -->
+    <div class="drawer">
+      <form class="drawer__panel" id="filter-menu" role="dialog" aria-label="상품 필터" tabindex="-1" inert>
+        <div class="drawer__head">
+          <h2>상품 필터</h2>
+          <button class="drawer__close" type="button" aria-label="필터 닫기"><img src="./assets/close.svg" width="24" height="24" alt="" /></button>
+        </div>
+        <div class="drawer__group">
+          <label class="drawer__label" for="filter-search">검색</label>
+          <input class="drawer__search" id="filter-search" type="text" placeholder="상품명, 향조, 노트 검색해주세요" autocomplete="off" />
+        </div>
+        <div class="drawer__group">
+          <p class="drawer__label">대표 향 선택</p>
+          <div class="drawer__chips">
+            <button class="chip" type="button" data-group="scent" data-value="" aria-pressed="true">전체 향</button>
+            <button class="chip" type="button" data-group="scent" data-value="#유자·시트러스" aria-pressed="false">#유자·시트러스</button>
+            <button class="chip" type="button" data-group="scent" data-value="#적송·홍화" aria-pressed="false">#적송·홍화</button>
+            <button class="chip" type="button" data-group="scent" data-value="#백단·침향우디" aria-pressed="false">#백단·침향우디</button>
+          </div>
+        </div>
+        <div class="drawer__group">
+          <p class="drawer__label drawer__label--wide">추천 상황</p>
+          <div class="drawer__grid">
+            <button class="cell" type="button" data-group="moment" data-value="" aria-pressed="true">전체 상황</button>
+            <button class="cell" type="button" data-group="moment" data-value="출근 전 아침" aria-pressed="false">출근 전 아침</button>
+            <button class="cell" type="button" data-group="moment" data-value="공간 훈향" aria-pressed="false">공간 훈향</button>
+            <button class="cell" type="button" data-group="moment" data-value="나른한 오후" aria-pressed="false">나른한 오후</button>
+            <button class="cell" type="button" data-group="moment" data-value="서재에 어울리는 향" aria-pressed="false">서재에 어울리는 향</button>
+            <button class="cell" type="button" data-group="moment" data-value="저녁 모임" aria-pressed="false">저녁 모임</button>
+          </div>
+        </div>
+        <button class="drawer__submit" type="submit">상품 보기</button>
+        <button class="drawer__reset" type="button">필터 초기화</button>
+      </form>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>

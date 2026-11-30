@@ -1,0 +1,228 @@
+@font-face {
+  font-family: "Pretendard";
+  src: url("./fonts/pretendard-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./fonts/pretendard-medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("./fonts/pretendard-semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Infant";
+  src: url("./fonts/cormorant-infant-medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Infant";
+  src: url("./fonts/cormorant-infant-semibold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Infant";
+  src: url("./fonts/cormorant-infant-medium-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+a { color: inherit; text-decoration: none; }
+button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+img { display: block; max-width: none; }
+
+/* 모든 치수는 Figma 1920 프레임 좌표이며, 화면 너비에 비례한다 (--u = Figma 1px) */
+.page { position: relative; container-type: inline-size; overflow: clip; background: #fff; }
+.page > *, .page > main > * { --u: calc(100cqw / 1920); }
+
+/* 선택한 카테고리·필터 외에는 숨김 */
+[data-category][hidden], .results[hidden] { display: none; }
+main { padding-bottom: calc(var(--u) * 200); }
+main.is-filtered { padding-bottom: 0; }
+.gift.is-first, .wellness.is-first { margin-top: calc(var(--u) * 95); }
+
+/* 탑바 */
+.topbar { position: absolute; top: calc(var(--u) * 20); left: calc(var(--u) * 0); width: calc(var(--u) * 1920); height: calc(var(--u) * 84); z-index: 1; color: #1b1b1b; }
+.topbar__logo img { position: absolute; top: calc(var(--u) * 31); left: calc(var(--u) * 140); width: calc(var(--u) * 23); height: calc(var(--u) * 21); }
+.topbar__logo span { position: absolute; top: calc(var(--u) * 30); left: calc(var(--u) * 168); font: 500 calc(var(--u) * 20)/calc(var(--u) * 24) "Cormorant Infant", serif; white-space: nowrap; }
+.topbar nav { position: absolute; top: calc(var(--u) * 26); left: calc(var(--u) * 799); display: flex; gap: calc(var(--u) * 20); }
+.topbar nav a { display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 90); height: calc(var(--u) * 32); font: 400 calc(var(--u) * 13.5)/calc(var(--u) * 16) "Pretendard", sans-serif; white-space: nowrap; }
+.topbar nav a:last-child { width: calc(var(--u) * 101); }
+/* Figma 탑바 hover 2303:2536 */
+.topbar nav a { transition: color 300ms ease, background-color 300ms ease; }
+.topbar nav a:hover, .topbar nav a:focus-visible { background: #1e2128; color: #fff; }
+.topbar__account { position: absolute; top: calc(var(--u) * 32); left: calc(var(--u) * 1760); width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+
+/* 카테고리 */
+.filters { padding: calc(var(--u) * 199) calc(var(--u) * 30) 0; }
+.filters__tabs { display: flex; gap: calc(var(--u) * 14); align-items: center; height: calc(var(--u) * 38); }
+.tab { display: flex; align-items: center; justify-content: center; height: calc(var(--u) * 38); padding: 0 calc(var(--u) * 16); border: calc(var(--u) * 1) solid #d4d4d8; border-radius: calc(var(--u) * 100); color: #666; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * 0.28); white-space: nowrap; }
+.tab--on { height: calc(var(--u) * 36); border: 0; background: #18181b; color: #fff; }
+.filters__bar { display: flex; align-items: flex-end; justify-content: space-between; height: calc(var(--u) * 30); margin-top: calc(var(--u) * 30); }
+.filters__button { display: flex; gap: calc(var(--u) * 6); align-items: center; color: #333; font: 400 calc(var(--u) * 16)/calc(var(--u) * 22) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * 0.32); }
+.filters__button span { position: relative; top: calc(var(--u) * 1); }
+.filters__button img { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.filters__left { display: flex; gap: calc(var(--u) * 20); align-items: center; }
+.filters__reset { color: #a1a1a1; font: 500 calc(var(--u) * 14)/calc(var(--u) * 17) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * -0.28); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: calc(var(--u) * 3); white-space: nowrap; }
+.filters__count { color: #666; font: 500 calc(var(--u) * 14)/calc(var(--u) * 17) "Pretendard", sans-serif; white-space: nowrap; }
+
+/* 공통 */
+.paper { width: calc(var(--u) * 544); height: calc(var(--u) * 822.166); object-fit: cover; opacity: .5; mix-blend-mode: multiply; transform: rotate(90deg); }
+.more { position: absolute; color: #747482; font: 500 calc(var(--u) * 12)/calc(var(--u) * 14) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * 0.48); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: calc(var(--u) * 3); white-space: nowrap; }
+
+/* 디스커버리 킷 */
+.kit { position: relative; width: calc(var(--u) * 1872); height: calc(var(--u) * 544); margin: calc(var(--u) * 95) 0 0 calc(var(--u) * 24); overflow: hidden; background: #fff; }
+.kit__copy { position: absolute; top: calc(var(--u) * 0); left: calc(var(--u) * 0); width: calc(var(--u) * 699); height: calc(var(--u) * 544); overflow: hidden; background: #f5f3f1; }
+.paper--kit { position: absolute; top: calc(var(--u) * -139.083); left: calc(var(--u) * 104.083); }
+.kit__product { position: absolute; top: calc(var(--u) * 232); left: calc(var(--u) * 257); width: calc(var(--u) * 187); height: calc(var(--u) * 179); }
+.kit__title { position: absolute; top: calc(var(--u) * 97); left: calc(var(--u) * 213); color: #000; font: 600 calc(var(--u) * 30)/calc(var(--u) * 42) "Pretendard", sans-serif; white-space: nowrap; }
+.kit__desc { position: absolute; top: calc(var(--u) * 148); left: calc(var(--u) * 202); color: #666; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) "Pretendard", sans-serif; white-space: nowrap; }
+.kit__coupon { position: absolute; top: calc(var(--u) * 185); left: calc(var(--u) * 312); padding: calc(var(--u) * 6) calc(var(--u) * 12); border-radius: calc(var(--u) * 100); background: #434242; color: #fff; font: 600 calc(var(--u) * 14)/calc(var(--u) * 17) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * 0.28); white-space: nowrap; }
+.kit__more { top: calc(var(--u) * 495); left: calc(var(--u) * 327); }
+.kit__photo { position: absolute; top: calc(var(--u) * 0); left: calc(var(--u) * 699); width: calc(var(--u) * 1173); height: calc(var(--u) * 544); }
+
+/* 1·2·3마패 */
+.mapae { position: relative; display: flex; justify-content: space-between; width: calc(var(--u) * 1872); height: calc(var(--u) * 1082); margin: calc(var(--u) * 162) 0 0 calc(var(--u) * 24); }
+.mapae__photo { width: calc(var(--u) * 1068); height: calc(var(--u) * 1082); background: #f8f8f8; }
+.mapae__title { position: absolute; top: calc(var(--u) * -110); left: calc(var(--u) * 804); color: #1b1b1b; font: italic 500 calc(var(--u) * 148)/calc(var(--u) * 179) "Cormorant Infant", serif; white-space: nowrap; }
+.mapae--2 .mapae__title { left: 0; }
+.cards { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 30) calc(var(--u) * 10); align-content: flex-start; width: calc(var(--u) * 794); }
+
+/* 상품 카드 */
+.card { width: calc(var(--u) * 392); height: calc(var(--u) * 526); }
+.card__media { position: relative; height: calc(var(--u) * 416); overflow: hidden; background: #f5f3f1; }
+.card__img { position: absolute; }
+.card__img--m1 { top: calc(var(--u) * 70); left: calc(var(--u) * 43); width: calc(var(--u) * 310); height: calc(var(--u) * 275); }
+.card__img--m2 { top: calc(var(--u) * 83); left: calc(var(--u) * 50); width: calc(var(--u) * 289); height: calc(var(--u) * 249); }
+.card__img--m3 { top: calc(var(--u) * 69); left: calc(var(--u) * 57); width: calc(var(--u) * 278); height: calc(var(--u) * 278); object-fit: cover; }
+.card__img--w1a { top: calc(var(--u) * 81); left: calc(var(--u) * 82); width: calc(var(--u) * 106); height: calc(var(--u) * 271); }
+.card__img--w1b { top: calc(var(--u) * 81); left: calc(var(--u) * 163); width: calc(var(--u) * 148); height: calc(var(--u) * 271); }
+.card__img--w2 { top: calc(var(--u) * 26); left: calc(var(--u) * 106); width: calc(var(--u) * 181); height: calc(var(--u) * 340); }
+.card__img--w3 { top: calc(var(--u) * 38); left: calc(var(--u) * 144); width: calc(var(--u) * 121); height: calc(var(--u) * 340); }
+.card__img--kit { top: calc(var(--u) * 90); left: calc(var(--u) * 72); width: calc(var(--u) * 247); height: calc(var(--u) * 237); object-fit: cover; }
+.card__img--guasha { top: calc(var(--u) * 107); left: calc(var(--u) * 66); width: calc(var(--u) * 260); height: calc(var(--u) * 202); }
+.card__bag { position: absolute; top: calc(var(--u) * 20); left: calc(var(--u) * 337); width: calc(var(--u) * 32); height: calc(var(--u) * 32); display: flex; align-items: center; justify-content: center; border-radius: calc(var(--u) * 100); background: rgba(24, 24, 27, .6); }
+.card__bag { transition: background-color 300ms ease; }
+.card__bag:hover, .card__bag:focus-visible { background: #18181b; }
+.card__bag img { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.card .more { top: calc(var(--u) * 382); left: calc(var(--u) * 173); }
+.card__info { margin-top: calc(var(--u) * 22); font: 500 calc(var(--u) * 14)/calc(var(--u) * 17) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * 0.28); }
+.card__info span, .card__info small, .card__info p { white-space: pre; }
+.card__name { display: flex; gap: calc(var(--u) * 6); align-items: flex-end; height: calc(var(--u) * 24); color: #000; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 24); letter-spacing: calc(var(--u) * 0.4); }
+.card__name span { font-weight: 600; }
+.card__name small { color: #999; font-size: calc(var(--u) * 12); line-height: calc(var(--u) * 14); letter-spacing: calc(var(--u) * 0.24); }
+.card__notes { margin-top: calc(var(--u) * 10); overflow: hidden; color: #999; text-overflow: ellipsis; }
+.card__price { margin-top: calc(var(--u) * 16); color: #000; font-size: calc(var(--u) * 18); line-height: calc(var(--u) * 21); letter-spacing: calc(var(--u) * 0.36); }
+
+/* 괄사 기프트 세트 */
+.gift { position: relative; width: calc(var(--u) * 1861); height: calc(var(--u) * 544); margin: calc(var(--u) * 90) 0 0 calc(var(--u) * 35); overflow: hidden; background: #f5f3f1; }
+.gift__photo { position: absolute; top: calc(var(--u) * 0); left: calc(var(--u) * 0); width: calc(var(--u) * 1038); height: calc(var(--u) * 544); }
+.paper--gift { position: absolute; top: calc(var(--u) * -139.083); left: calc(var(--u) * 1177.083); }
+.gift__more { top: calc(var(--u) * 495); left: calc(var(--u) * 1425); }
+.gift__product { position: absolute; top: calc(var(--u) * 242); left: calc(var(--u) * 1325); width: calc(var(--u) * 248); height: calc(var(--u) * 192); }
+.gift__title { position: absolute; top: calc(var(--u) * 104); left: calc(var(--u) * 1321); color: #000; font: 600 calc(var(--u) * 30)/calc(var(--u) * 42) "Pretendard", sans-serif; white-space: nowrap; }
+.gift__desc { position: absolute; top: calc(var(--u) * 155); left: calc(var(--u) * 1354); color: #666; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) "Pretendard", sans-serif; white-space: nowrap; }
+
+/* 웰니스 오브제 */
+.wellness { display: flex; gap: calc(var(--u) * 20); align-items: flex-start; width: calc(var(--u) * 1861); margin: calc(var(--u) * 90) 0 0 calc(var(--u) * 35); }
+.wellness .cards { width: calc(var(--u) * 1196); }
+.wellness__photo { position: relative; width: calc(var(--u) * 645); height: calc(var(--u) * 526); overflow: hidden; background: #f5f3f1; }
+.wellness__photo img { position: absolute; top: calc(var(--u) * -163); left: calc(var(--u) * 0); width: calc(var(--u) * 645); height: calc(var(--u) * 806); object-fit: cover; }
+
+/* 필터 적용 */
+.results { display: grid; grid-template-columns: repeat(4, calc(var(--u) * 392)); gap: calc(var(--u) * 40) calc(var(--u) * 44); padding: calc(var(--u) * 116) calc(var(--u) * 110); }
+
+/* 필터 메뉴 */
+.drawer { position: fixed; z-index: 10; inset: 0; container-type: inline-size; overflow: hidden; pointer-events: none; }
+.drawer__panel { --u: calc(100cqw / 1920); position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; width: calc(var(--u) * 575); padding: calc(var(--u) * 40) calc(var(--u) * 30); overflow-y: auto; overscroll-behavior: contain; background: #fff; box-shadow: calc(var(--u) * 4) 0 calc(var(--u) * 24) rgba(0, 0, 0, .08); font: 500 calc(var(--u) * 16)/calc(var(--u) * 19) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * -0.32); pointer-events: auto; visibility: hidden; transform: translateX(-100%); transition: transform 400ms ease, visibility 0s 400ms; }
+.drawer__panel:focus { outline: none; }
+.drawer__panel > * { flex-shrink: 0; }
+.drawer.is-open .drawer__panel { visibility: visible; transform: none; transition-delay: 0s; }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 26); margin-bottom: calc(var(--u) * 42); }
+.drawer__head h2 { color: #000; font: 600 calc(var(--u) * 22)/calc(var(--u) * 26) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * -0.44); }
+.drawer__close, .drawer__close img { width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
+.drawer__group { margin-bottom: calc(var(--u) * 50); }
+.drawer__label { display: block; margin-bottom: calc(var(--u) * 20); color: #8a8a8a; font-size: calc(var(--u) * 18); line-height: calc(var(--u) * 21); letter-spacing: calc(var(--u) * -0.36); }
+.drawer__label--wide { letter-spacing: 0; }
+.drawer__search { display: block; width: 100%; height: calc(var(--u) * 53); margin: 0; padding: calc(var(--u) * 16) calc(var(--u) * 20); border: 0; border-radius: calc(var(--u) * 100); background: #f2f2f5; color: #18181b; font: 500 calc(var(--u) * 18)/calc(var(--u) * 21) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * -0.36); }
+.drawer__search::placeholder { color: #999; opacity: 1; }
+.drawer__chips { display: flex; gap: calc(var(--u) * 8); }
+.chip { padding: calc(var(--u) * 7) calc(var(--u) * 14.4) calc(var(--u) * 5); border: calc(var(--u) * 1) solid #d4d4d8; border-radius: calc(var(--u) * 100); color: #a1a1a1; line-height: calc(var(--u) * 22); white-space: nowrap; }
+.drawer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 11) calc(var(--u) * 13); }
+.cell { padding: calc(var(--u) * 16) 0; background: #f2f2f2; color: #808080; }
+.chip[aria-pressed="true"], .cell[aria-pressed="true"] { border-color: #18181b; background: #18181b; color: #fff; }
+.drawer__submit { margin-top: calc(var(--u) * 30); padding: calc(var(--u) * 18) calc(var(--u) * 10); background: #18181b; color: #fff; font: 600 calc(var(--u) * 18)/calc(var(--u) * 21) "Pretendard", sans-serif; letter-spacing: calc(var(--u) * -0.36); }
+.drawer__reset { align-self: center; margin-top: calc(var(--u) * 26); color: #a1a1a1; text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: calc(var(--u) * 4); }
+@media (prefers-reduced-motion: reduce) { .drawer__panel { transition: none; } }
+
+/* 푸터 */
+.footer { position: relative; height: calc(var(--u) * 760); overflow: hidden; background: #1b1b1b; color: #a3a3a3; font: 500 calc(var(--u) * 12)/calc(var(--u) * 14) "Pretendard", sans-serif; }
+.footer__photo { position: absolute; top: calc(var(--u) * 0); left: calc(var(--u) * 548); width: calc(var(--u) * 1372); height: calc(var(--u) * 760); }
+.footer__brand { position: absolute; top: calc(var(--u) * 234); left: calc(var(--u) * 140); display: flex; gap: calc(var(--u) * 16); align-items: center; }
+.footer__logo { display: flex; flex-direction: column; gap: calc(var(--u) * 2); align-items: center; width: calc(var(--u) * 125); }
+.footer__logo img { width: calc(var(--u) * 74); height: calc(var(--u) * 69); }
+.footer__logo p { position: relative; top: calc(var(--u) * 1); color: rgba(255, 255, 255, .8); font: 600 calc(var(--u) * 30)/calc(var(--u) * 36) "Cormorant Infant", serif; opacity: .9; }
+.footer__tagline { display: flex; flex-direction: column; gap: calc(var(--u) * 8); padding-bottom: calc(var(--u) * 8); white-space: nowrap; }
+.footer__line { position: absolute; top: calc(var(--u) * 400.5); left: calc(var(--u) * 140); width: calc(var(--u) * 878); height: calc(var(--u) * 1); }
+.footer__links { position: absolute; top: calc(var(--u) * 471); left: calc(var(--u) * 140); display: flex; gap: calc(var(--u) * 120); align-items: flex-start; }
+.footer__col { display: flex; flex-direction: column; gap: calc(var(--u) * 12); white-space: nowrap; }
+.footer__col--collection { width: calc(var(--u) * 165); }
+.footer__col--brand { width: calc(var(--u) * 153); }
+.footer__col--support { width: calc(var(--u) * 191); }
+.footer__col h2 { margin-bottom: calc(var(--u) * 11); color: #e5e5e5; font: inherit; }
+.footer__col--brand a:first-of-type { line-height: calc(var(--u) * 15); }
+
+/* 애니메이션 · Figma 서브 애니메이션 2299:1681 (움직임 줄이기 설정이면 적용하지 않는다) */
+/* 배너: 사진은 움직이지 않고 좌·우 요소만 페이드 업 (스크롤을 내릴 때도 올릴 때도) */
+.motion .kit__copy > :not(.paper, .is-in), .motion .gift > :not(.paper, .gift__photo, .is-in) { opacity: 0; translate: 0 calc(var(--u) * 56); }
+.motion .kit__copy > .is-in, .motion .gift > .is-in { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); transition-delay: var(--seq-delay, 0ms); }
+/* 제목 페이드 업: 가장 먼저 나온다 */
+.motion .mapae:not(.is-in) .mapae__title { opacity: 0; translate: 0 calc(var(--u) * 56); }
+.motion .mapae.is-in .mapae__title { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); }
+/* 마패 사진·상품 순차 등장(좌→우) */
+.motion .mapae :is(.card, .mapae__photo):not(.is-in) { opacity: 0; translate: calc(var(--u) * -56) 0; }
+/* 왼쪽에서 들어오는 동안 옆 칸 위로 비치지 않게 왼쪽 것을 위에 둔다 */
+.motion .mapae:not(.mapae--2) .cards, .motion .mapae--2 .mapae__photo { position: relative; z-index: 1; }
+.motion .mapae__title { z-index: 2; }
+/* 웰니스 순차 등장 */
+.motion .wellness .card:not(.is-in), .motion .wellness__photo:not(.is-in) { opacity: 0; translate: 0 calc(var(--u) * 56); }
+.motion .mapae :is(.card, .mapae__photo).is-in, .motion .wellness .card.is-in, .motion .wellness__photo.is-in { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); transition-delay: var(--seq-delay, 0ms); }
+/* 푸터 글 전체와 선이 동시에 페이드 업 */
+.motion .footer:not(.is-in) :is(.footer__brand, .footer__line, .footer__links) { opacity: 0; translate: 0 calc(var(--u) * 56); }
+.motion .footer.is-in :is(.footer__brand, .footer__line, .footer__links) { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1); }
+/* 상품 이미지 호버 줌 */
+.card__img, .kit__product, .gift__product { transition: scale 900ms cubic-bezier(.22, 1, .36, 1); }
+.card__img--w1a { transform-origin: calc(var(--u) * 114.5) calc(var(--u) * 135.5); } /* 롤온 이미지 2장을 한 덩어리로 확대 */
+.card__img--w1b { transform-origin: calc(var(--u) * 33.5) calc(var(--u) * 135.5); }
+@media (hover: hover) {
+  .card__media:hover .card__img, .kit__product:hover, .gift__product:hover { scale: 1.06; }
+}
+.motion .kit__copy > .kit__product.is-in, .motion .gift > .gift__product.is-in { transition: opacity 900ms ease, translate 1100ms cubic-bezier(.22, 1, .36, 1), scale 900ms cubic-bezier(.22, 1, .36, 1); transition-delay: var(--seq-delay, 0ms), var(--seq-delay, 0ms), 0ms; }
+@media (prefers-reduced-motion: reduce) { .card__img, .kit__product, .gift__product { transition: none; } }
+/* 필터 적용: 상품 페이드 업 */
+.motion .results .card { animation: result-opacity 900ms ease 200ms backwards, result-up 1100ms cubic-bezier(.22, 1, .36, 1) 200ms backwards; }
+@keyframes result-opacity { from { opacity: 0; } }
+@keyframes result-up { from { translate: 0 calc(var(--u) * 56); } }
