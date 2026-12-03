@@ -65,16 +65,17 @@ main.is-filtered { padding-bottom: 0; }
 .gift.is-first, .wellness.is-first { margin-top: calc(var(--u) * 95); }
 
 /* 탑바 */
-.topbar { position: absolute; top: calc(var(--u) * 20); left: calc(var(--u) * 0); width: calc(var(--u) * 1920); height: calc(var(--u) * 84); z-index: 1; color: #1b1b1b; }
-.topbar__logo img { position: absolute; top: calc(var(--u) * 31); left: calc(var(--u) * 140); width: calc(var(--u) * 23); height: calc(var(--u) * 21); }
-.topbar__logo span { position: absolute; top: calc(var(--u) * 30); left: calc(var(--u) * 168); font: 500 calc(var(--u) * 20)/calc(var(--u) * 24) "Cormorant Infant", serif; white-space: nowrap; }
-.topbar nav { position: absolute; top: calc(var(--u) * 26); left: calc(var(--u) * 799); display: flex; gap: calc(var(--u) * 20); }
+/* 스크롤해도 화면 위에 붙어 따라온다. .page가 컨테이너(레이아웃 격리)라 fixed 대신 sticky, 아래쪽 음수 마진으로 흐름 높이는 0 */
+.topbar { position: sticky; top: 0; display: block; width: calc(var(--u) * 1920); height: calc(var(--u) * 104); margin-bottom: calc(var(--u) * -104); z-index: 5; color: #1b1b1b; }
+.topbar__logo img { position: absolute; top: calc(var(--u) * 51); left: calc(var(--u) * 140); width: calc(var(--u) * 23); height: calc(var(--u) * 21); }
+.topbar__logo span { position: absolute; top: calc(var(--u) * 50); left: calc(var(--u) * 168); font: 500 calc(var(--u) * 20)/calc(var(--u) * 24) "Cormorant Infant", serif; white-space: nowrap; }
+.topbar nav { position: absolute; top: calc(var(--u) * 46); left: calc(var(--u) * 799); display: flex; gap: calc(var(--u) * 20); }
 .topbar nav a { display: flex; align-items: center; justify-content: center; width: calc(var(--u) * 90); height: calc(var(--u) * 32); font: 400 calc(var(--u) * 13.5)/calc(var(--u) * 16) "Pretendard", sans-serif; white-space: nowrap; }
 .topbar nav a:last-child { width: calc(var(--u) * 101); }
 /* Figma 탑바 hover 2303:2536 */
 .topbar nav a { transition: color 300ms ease, background-color 300ms ease; }
 .topbar nav a:hover, .topbar nav a:focus-visible { background: #1e2128; color: #fff; }
-.topbar__account { position: absolute; top: calc(var(--u) * 32); left: calc(var(--u) * 1760); width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.topbar__account { position: absolute; top: calc(var(--u) * 52); left: calc(var(--u) * 1760); width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
 
 /* 카테고리 */
 .filters { padding: calc(var(--u) * 199) calc(var(--u) * 30) 0; }
